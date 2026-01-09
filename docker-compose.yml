@@ -1,0 +1,37 @@
+services:
+  voxtral-vllm: # service name
+    container_name: voxtral-vllm
+    image: voxtral-vllm:1.0.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - 8000:8000
+    volumes:
+      # <host path> : <container path>
+      - .:/voxtral-vllm
+      - /mnt/c/Users/DH-DUSTY2/Desktop/Vernice/data/SpokenWOZ:/data
+      - /mnt/c/Users/DH-DUSTY2/Desktop/Vernice/models:/models
+    command: >
+      --model /models/Voxtral-Mini-3B
+      --served-model-name mistralai/Voxtral-Mini-3B 
+      --gpu-memory-utilization 0.7
+      --max-num-batched-tokens 2048
+      --max-model-len 4096
+      --tokenizer-mode mistral
+      --config-format mistral
+      --load-format mistral
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+#     networks:
+#       - active_listener_batch
+
+# networks:
+#   active_listener_batch:
+#     external: true

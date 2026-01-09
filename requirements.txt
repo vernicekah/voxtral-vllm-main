@@ -1,0 +1,15 @@
+torch
+transformers
+sentence-transformers
+bert-score
+
+datasets
+numpy
+
+openai
+tqdm
+pydantic
+
+gradio
+
+vllm[audio]
